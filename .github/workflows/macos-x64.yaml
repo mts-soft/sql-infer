@@ -1,0 +1,44 @@
+name: Build & Release macOS Binary
+
+permissions:
+  contents: write
+  packages: write
+
+on:
+  push:
+    tags:
+      - "*.*.*"
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    name: Build & Publish macOS
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          override: true
+
+      - name: Build Release Binary
+        run: |
+          cargo build --release --bin sql-infer-cli --target x86_64-apple-darwin
+      - name: Mark binary as executable
+        run: |
+          chmod +x target/x86_64-apple-darwin/release/sql-infer-cli
+          
+      - name: Rename binary
+        run: |
+          cp target/x86_64-apple-darwin/release/sql-infer-cli target/x86_64-apple-darwin/release/sql-infer-cli-x64
+      
+      - name: Publish macOS binary to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/x86_64-apple-darwin/release/sql-infer-cli-x64
+          draft: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
