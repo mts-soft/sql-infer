@@ -1,3 +1,14 @@
+# 0.17.4
+
+## Fixed
+
+- Unrecognized SQL no longer prevents code generation
+  It will instead generate all output as nullable
+
+## Removed
+
+- Support for MacOS x64
+
 # 0.17.3
 
 ## Added

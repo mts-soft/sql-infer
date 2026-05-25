@@ -424,7 +424,13 @@ pub(crate) async fn apply_passes(
     let statement = statement.first().ok_or("Empty query")?;
     let mut errors: Vec<String> = vec![];
 
-    let fields = find_fields(statement)?;
+    let fields = match find_fields(statement) {
+        Ok(fields) => fields,
+        Err(err) => {
+            tracing::warn!("{err}");
+            HashMap::default()
+        }
+    };
     for output in output_types.iter_mut() {
         match fields.get(&output.name) {
             Some(column) => {
