@@ -1,3 +1,9 @@
+# 0.17.5
+
+## Added
+
+- `.env` is no longer required, alternative methods of setting environment variables is supported
+
 # 0.17.4
 
 ## Fixed

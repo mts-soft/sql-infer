@@ -90,7 +90,7 @@ pub struct SqlInferConfig {
 }
 
 pub fn db_url() -> Result<String, Box<dyn Error>> {
-    dotenv()?;
+    let _ = dotenv();
     let mut db_url = None;
     for (key, value) in env::vars() {
         if key == DATABASE_URL {

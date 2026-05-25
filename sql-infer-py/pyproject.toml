@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "sql-infer"
-version = "0.17.4"
+version = "0.17.5"
 description = "SQL Infer Python Wrapper"
 authors = ["jnlt3 <dsekercioglu2003@gmail.com>"]
 packages = [
