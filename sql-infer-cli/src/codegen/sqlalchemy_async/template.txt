@@ -14,13 +14,13 @@ if TYPE_CHECKING:
 
     from sqlalchemy.ext.asyncio import AsyncConnection
 
-Json = (
+type Json = (
     str
     | bool
     | int
     | float
-    | dict[str, "Json"]
-    | list["Json"]
+    | dict[str, Json]
+    | list[Json]
     | None
 )
 

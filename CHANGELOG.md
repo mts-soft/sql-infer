@@ -1,3 +1,26 @@
+# 0.17.3
+
+## Added
+
+- Support for x64 MacOS
+
+## Fixed
+
+- Declare `Json` type as `type Json = ...` to avoid using strings
+- Improve
+
+# 0.17.2
+
+## Internal
+
+- Testing Release
+
+# 0.17.1
+
+## Internal
+
+- Testing Release
+
 # 0.17.0
 
 ## Added
