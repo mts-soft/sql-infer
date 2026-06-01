@@ -3,7 +3,7 @@ pub mod nullability;
 
 use serde::{Deserialize, Serialize};
 use sqlx::postgres::{PgTypeInfo, PgTypeKind};
-use sqlx::{Either, Pool, Postgres, Statement, TypeInfo, query};
+use sqlx::{AssertSqlSafe, Either, Pool, Postgres, SqlSafeStr, Statement, TypeInfo, query};
 use sqlx::{Executor, query_as};
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
@@ -452,7 +452,9 @@ pub(crate) async fn check_statement(
     passes: &Passes,
 ) -> Result<QueryTypes, Box<dyn Error>> {
     use sqlx::Column;
-    let prepared = pool.prepare(query).await?;
+    let prepared = pool
+        .prepare(AssertSqlSafe(query.to_string()).into_sql_str())
+        .await?;
     let mut result_types = Vec::with_capacity(prepared.columns().len());
     let mut names = HashSet::new();
     for column in prepared.columns() {

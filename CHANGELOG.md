@@ -1,3 +1,9 @@
+# 0.17.6
+
+## Internal
+
+- Update to sqlx `0.9.0`
+
 # 0.17.5
 
 ## Added
